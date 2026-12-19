@@ -1,0 +1,20 @@
+name: Compilar Snake PSP
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar com pspdev
+        run: docker run --rm -v "$PWD":/src -w /src ghcr.io/pspdev/pspdev:latest make
+
+      - name: Salvar EBOOT.PBP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Snake-EBOOT
+          path: EBOOT.PBP
